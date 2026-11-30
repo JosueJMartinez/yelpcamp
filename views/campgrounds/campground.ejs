@@ -4,13 +4,13 @@
   <div class="col-8 offset-2">
 
     <div class="card">
-      <img src=<%= campground.imgLg %> class="card-img-top" alt="<%= campground.name %>">
+      <img src=<%= campground.image %> class="card-img-top" alt="<%= campground.name %>">
       <div class="card-body">
         <h4 class="card-title"><%= campground.name %></h4>
         <p class="card-text"><%= campground.description %></p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item"><%= campground.location %>
+        <li class="list-group-item"><%= campground.city %>, <%= campground.state %>
           <span class="float-end">$<%= campground.price %></span>
         </li>
       </ul>

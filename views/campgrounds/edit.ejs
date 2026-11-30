@@ -8,18 +8,22 @@
       <div class="form-group">
         <div class="mb-3">
           <label for="price">Price: </label>
-          <input type="text" class="form-control" id="price" name="price" value="<%= campground.price %>" required>
+          <input type="text" class="form-control" id="price" name="campground[price]" value="<%= campground.price %>" required>
         </div>
         <div class="mb-3">
           <label for="description">Description: </label>
-          <textarea class="form-control" id="description" name="description" rows="3"><%= campground.description %></textarea>
+          <textarea class="form-control" id="description" name="campground[description]" rows="3"><%= campground.description %></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="image">Image: </label>
+          <input type="text" class="form-control" id="image" name="campground[image]" value="<%= campground.image %>" required>
         </div>
         <div class="mb-3">
           <label for="city">City: </label>
-          <input type="text" class="form-control" id="city" name="city" value="<%= campground.city %>" required>
+          <input type="text" class="form-control" id="city" name="campground[city]" value="<%= campground.city %>" required>
         </div>
         <div class="mb-3">
-          <select class="form-select" id="state" name="state" aria-label="Default select example">
+          <select class="form-select" id="state" name="campground[state]" aria-label="Default select example">
             <option selected>Select A State</option>
             <% states.forEach(state=>{ %>
             <option value=<%= `${state.name}` %> <%= state.name == campground.state ? 'selected':'' %>><%= `${state.name}` %></option>

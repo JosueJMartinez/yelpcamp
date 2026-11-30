@@ -9,12 +9,12 @@
       <% for(let j=i; j<i+3 && j<18 ;j++){ %>
       <div class="col-md-4 mb-5">
         <a href=<%=`/campgrounds/${campgrounds[j].id}` %> class="card h-100 link-underline link-underline-opacity-0">
-          <img src=<%= `${campgrounds[j].imgSm}` %> class="card-img-top" alt="<%= campgrounds[j].name %>">
+          <img src=<%= `${campgrounds[j].image}` %> class="card-img-top" alt="<%= campgrounds[j].name %>">
           <div class="card-body">
             <h4 class="card-title"><%= campgrounds[j].name %></h4>
           </div>
           <ul class="list-group list-group-flush">
-            <li class="list-group-item"><%= campgrounds[j].location %><span class="float-end">$<%= campgrounds[j].price %></span></li>
+            <li class="list-group-item"><%= campgrounds[j].city %>, <%= campgrounds[j].state %><span class="float-end">$<%= campgrounds[j].price %></span></li>
           </ul>
         </a>
       </div>

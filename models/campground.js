@@ -17,21 +17,26 @@ const CampSchema = new Schema({
 		// required: true,
 		// maxlength: 20,
 	},
-	location: {
+	city: {
 		type: String,
 		required: true,
 		// lowercase: true,
 	},
-	imgSm: {
+	state: {
+		type: String,
+		required: true,
+		// lowercase: true,
+	},
+	image: {
 		type: String,
 		// required: true,
 		// lowercase: true,
 	},
-	imgLg: {
-		type: String,
-		// required: true,
-		// lowercase: true,
-	},
+	// imgLg: {
+	// 	type: String,
+	// 	// required: true,
+	// 	// lowercase: true,
+	// },
 });
 
 module.exports = mongoose.model('Campground', CampSchema);

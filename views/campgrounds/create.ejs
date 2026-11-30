@@ -10,22 +10,26 @@
         <div class="form-group">
           <div class="mb-3">
             <label for="name">Name: </label>
-            <input type="text" class="form-control" id="name" name="name" placeholder="Enter name" required>
+            <input type="text" class="form-control" id="name" name="campground[name]" placeholder="Enter name" required>
           </div>
           <div class="mb-3">
             <label for="price">Price: </label>
-            <input type="text" class="form-control" id="price" name="price" placeholder="Enter a price" required>
+            <input type="text" class="form-control" id="price" name="campground[price]" placeholder="Enter a price" required>
           </div>
           <div class="mb-3">
             <label for="description">Description: </label>
-            <textarea class="form-control" id="description" name="description" placeholder="Enter a description" rows="3"></textarea>
+            <textarea class="form-control" id="description" name="campground[description]" placeholder="Enter a description" rows="3"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="image">Image: </label>
+            <input type="text" class="form-control" id="image" name="campground[image]" placeholder="Enter a image" required>
           </div>
           <div class="mb-3">
             <label for="city">City: </label>
-            <input type="text" class="form-control" id="city" name="city" placeholder="Enter a city" required>
+            <input type="text" class="form-control" id="city" name="campground[city]" placeholder="Enter a city" required>
           </div>
           <div class="mb-3">
-            <select class="form-select" id="state" name="state" aria-label="Default select example">
+            <select class="form-select" id="state" name="campground[state]" aria-label="Default select example">
               <option selected>Select A State</option>
               <% states.forEach(state=>{ %>
               <option value=<%= `${state.name}` %>><%= `${state.name}` %></option>

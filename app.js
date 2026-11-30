@@ -51,14 +51,18 @@ app.get('/campgrounds/create', async (req, res) => {
 });
 
 app.post('/campgrounds', async (req, res) => {
-	const { name, price, description, city, state } = req.body;
+	const { campground } = req.body;
 	try {
-		const checkDup = await Campground.findOne({ name });
+		const checkDup = await Campground.findOne({ name: campground.name });
 		// console.log(checkDup);
 		if (!checkDup) {
-			const newCampground = await Campground.create({ name, price, description, location: `${city}, ${state}` });
+			// console.log('do i get here');
+			const newCampground = await Campground.create(campground);
 			// console.log(newCampground);
 			res.redirect(`./campgrounds/${newCampground.id}`);
+		} else {
+			// console.log('it exists');
+			res.redirect(`./campgrounds`);
 		}
 	} catch (e) {
 		console.log(e);
@@ -82,8 +86,8 @@ app.get('/campgrounds/:id/edit', async (req, res) => {
 	try {
 		let campground = await Campground.findById(id);
 		if (!campground) return res.redirect(`/campgrounds`);
-		const [city, state] = campground.location.split(', ');
-		campground = { ...campground.toObject(), city, state };
+		// const [city, state] = campground.location.split(', ');
+		// campground = { ...campground.toObject(), city, state };
 		res.render(`./campgrounds/edit`, { page: `Edit ${campground.name}`, campground, states });
 	} catch (e) {
 		console.log(e);
@@ -95,7 +99,7 @@ app.patch('/campgrounds/:id', async (req, res) => {
 	const { id } = req.params;
 
 	try {
-		const campground = await Campground.findByIdAndUpdate(id, { ...req.body, location: `${req.body.city}, ${req.body.state}` });
+		const campground = await Campground.findByIdAndUpdate(id, req.body.campground);
 		if (!campground) return res.redirect(`/campgrounds`);
 		res.redirect(`/campgrounds/${id}`);
 	} catch (e) {
